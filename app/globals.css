@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background-start: rgb(214, 219, 220);
+  --background-end: rgb(255, 255, 255);
+  --foreground: rgb(0, 0, 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-start: rgb(15, 23, 42);
+    /* Slate 900 */
+    --background-end: rgb(30, 41, 59);
+    /* Slate 800 */
+    --foreground: rgb(255, 255, 255);
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: linear-gradient(to bottom right,
+      var(--background-start),
+      var(--background-end)) no-repeat fixed;
+  min-height: 100vh;
+}
+
+@utility glass-panel {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+@utility glass-button {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.glass-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.glass-button:active {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass-panel {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(15, 23, 42, 0.4);
+  }
+}
+
+@utility text-gradient {
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(to right, #60a5fa, #a855f7);
+}
